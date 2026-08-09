@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Vision · DCSA250020</title>
+<meta name="description" content="Course site for Computer Vision (DCSA250020) — M.Tech Artificial Intelligence, NIELIT Deemed to be University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #101217;
+    --bg-panel: #171a21;
+    --bg-panel-hover: #1c1f28;
+    --text: #ECEDE8;
+    --text-dim: #8D93A0;
+    --line: #2A2E38;
+    --accent: #6EE7D8;      /* optical scan-line teal */
+    --accent-soft: rgba(110,231,216,0.12);
+    --amber: #F2A93B;       /* secondary accent */
+    --radius: 3px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  /* subtle vignette + scanline texture on body */
+  body::before{
+    content:"";
+    position: fixed; inset:0;
+    background-image: repeating-linear-gradient(
+      to bottom, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px,
+      transparent 1px, transparent 3px
+    );
+    pointer-events:none;
+    z-index: 1;
+  }
+
+  .wrap{ max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- HEADER / HERO ---------- */
+  header{
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 22px 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .topbar .brand{ color: var(--accent); }
+  .topbar a:hover{ color: var(--text); }
+
+  .hero{ padding: 64px 0 72px; position: relative; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .dot{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.02;
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+  }
+  .hero p.lede{
+    max-width: 640px;
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    margin: 0 0 34px;
+  }
+  .co-row{ display:flex; flex-wrap: wrap; gap: 10px; }
+  .co-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    border: 1px solid var(--line);
+    color: var(--text-dim);
+    padding: 7px 12px;
+    border-radius: var(--radius);
+    background: var(--bg-panel);
+  }
+  .co-pill b{ color: var(--accent); font-weight:500; }
+
+  /* aperture graphic, top-right of hero */
+  .aperture{
+    position:absolute; top: 40px; right: -30px;
+    width: 260px; height: 260px;
+    opacity: 0.9;
+    pointer-events:none;
+  }
+  @media (max-width: 800px){ .aperture{ display:none; } }
+
+  /* ---------- MODULES ---------- */
+  main{ position: relative; z-index: 2; }
+  .section-head{
+    padding: 56px 0 22px;
+    display:flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 34px;
+  }
+  .section-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    margin:0;
+  }
+  .section-head span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .modules{ display:flex; flex-direction: column; gap: 22px; padding-bottom: 40px; }
+
+  .card{
+    position: relative;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 26px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+  .card:hover{ background: var(--bg-panel-hover); border-color: #394050; }
+
+  /* viewfinder corner brackets — signature element */
+  .card::before, .card::after,
+  .card .bracket-tr, .card .bracket-bl{
+    content:""; position:absolute; width:16px; height:16px;
+    border-color: var(--text-dim);
+    opacity: 0.55;
+    transition: opacity 0.25s ease, border-color 0.25s ease, width 0.25s ease, height 0.25s ease;
+  }
+  .card::before{ top:10px; left:10px; border-top:1.5px solid; border-left:1.5px solid; }
+  .card::after{ bottom:10px; right:10px; border-bottom:1.5px solid; border-right:1.5px solid; }
+  .card .bracket-tr{ top:10px; right:10px; border-top:1.5px solid; border-right:1.5px solid; }
+  .card .bracket-bl{ bottom:10px; left:10px; border-bottom:1.5px solid; border-left:1.5px solid; }
+  .card:hover::before, .card:hover::after,
+  .card:hover .bracket-tr, .card:hover .bracket-bl{
+    opacity: 1; border-color: var(--accent); width:20px; height:20px;
+  }
+
+  .card .num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    line-height: 1;
+    align-self: start;
+  }
+  .card:hover .num{ color: var(--accent); }
+
+  .card .co-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--amber);
+    border: 1px solid rgba(242,169,59,0.35);
+    background: rgba(242,169,59,0.06);
+    padding: 3px 8px;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+  }
+  .card h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 1.4rem;
+    margin: 0 0 10px;
+  }
+  .card h3 a{ text-decoration: none; }
+  .card h3 a:hover{ color: var(--accent); }
+  .card p{
+    color: var(--text-dim);
+    margin: 0 0 18px;
+    max-width: 620px;
+    font-size: 0.96rem;
+  }
+  .card .links{
+    display:flex; flex-wrap: wrap; gap: 10px;
+  }
+  .card .links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .card .links a:hover{ border-color: var(--accent); color: var(--accent); }
+  .card .links a.primary{
+    border-color: var(--accent);
+    color: var(--bg);
+    background: var(--accent);
+  }
+  .card .links a.primary:hover{ opacity: 0.85; color: var(--bg); }
+
+  /* ---------- CAPSTONE STRIP ---------- */
+  .capstone{
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 26px 32px;
+    margin-bottom: 60px;
+    display:flex; justify-content: space-between; align-items:center; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .capstone .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .capstone h4{ margin: 0 0 4px; font-family:'Space Grotesk', sans-serif; font-size: 1.15rem; }
+  .capstone p{ margin:0; color: var(--text-dim); font-size: 0.92rem; max-width: 520px; }
+  .capstone a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    border-radius: var(--radius);
+    white-space: nowrap;
+  }
+  .capstone a:hover{ border-color: var(--accent); color: var(--accent); }
+
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 26px 0 40px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color: var(--accent); }
+
+  @media (max-width: 620px){
+    .card{ grid-template-columns: 1fr; }
+    .card .num{ font-size: 1.8rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">CV · DCSA250020</span>
+      <a href="https://github.com/" target="_blank" rel="noopener">Repository ↗</a>
+    </div>
+
+    <div class="hero">
+      <svg class="aperture" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#2A2E38" stroke-width="1"/>
+        <circle cx="100" cy="100" r="46" fill="none" stroke="#394050" stroke-width="1"/>
+        <g stroke="#6EE7D8" stroke-width="1.4" opacity="0.85">
+          <path d="M100 30 L120 62 L80 62 Z" fill="none"/>
+          <path d="M170 100 L138 120 L138 80 Z" fill="none"/>
+          <path d="M100 170 L80 138 L120 138 Z" fill="none"/>
+          <path d="M30 100 L62 80 L62 120 Z" fill="none"/>
+        </g>
+        <circle cx="100" cy="100" r="4" fill="#6EE7D8"/>
+      </svg>
+
+      <div class="eyebrow"><span class="dot"></span>M.Tech Artificial Intelligence · NIELIT Deemed to be University</div>
+      <h1>Computer<br>Vision</h1>
+      <p class="lede">
+        DCSA250020 · 3-0-2-4 (L-T-P-Cr). Five modules moving from pixels to perception —
+        image formation and filtering, feature extraction, multi-view geometry, motion analysis,
+        and shape recovery — each grounded in real industry pipelines, not just theory.
+      </p>
+      <div class="co-row">
+        <span class="co-pill"><b>CO1</b> Formation &amp; low-level processing</span>
+        <span class="co-pill"><b>CO2</b> Feature extraction</span>
+        <span class="co-pill"><b>CO3</b> Depth &amp; segmentation</span>
+        <span class="co-pill"><b>CO4</b> Motion analysis</span>
+        <span class="co-pill"><b>CO5</b> Shape from X</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="section-head">
+      <h2>Modules</h2>
+      <span>01 — 05 · in sequence</span>
+    </div>
+
+    <div class="modules">
+
+      <article class="card">
+        <span class="bracket-tr"></span><span class="bracket-bl"></span>
+        <div class="num">01</div>
+        <div>
+          <span class="co-tag">CO1</span>
+          <h3><a href="modules/module1.md">Digital Image Formation &amp; Low-Level Processing</a></h3>
+          <p>Pinhole cameras, sensors and color spaces, geometric transformations, the Fourier transform,
+          convolution and filtering, enhancement, restoration, and histogram processing.</p>
+          <div class="links">
+            <a class="primary" href="modules/module1.md">Read outline</a>
+            <a href="notebooks/module1_practical1.ipynb">Practical 1 (Colab)</a>
+            <a href="notebooks/module1_practical2.ipynb">Practical 2 (Colab)</a>
+            <a href="assessments/module1_quiz.md">Quiz</a>
+            <a href="assessments/module1_assignment.md">Mini-assignment</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="bracket-tr"></span><span class="bracket-bl"></span>
+        <div class="num">02</div>
+        <div>
+          <span class="co-tag">CO2</span>
+          <h3><a href="modules/module2.md">Feature Extraction</a></h3>
+          <p>Edges (Canny, LoG, DoG), scale-space and pyramids, Gabor filters and DWT, the Hough transform,
+          SIFT / SURF / GLOH descriptors, and Harris / Hessian-Affine corner detection.</p>
+          <div class="links">
+            <a class="primary" href="modules/module2.md">Read outline</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="bracket-tr"></span><span class="bracket-bl"></span>
+        <div class="num">03</div>
+        <div>
+          <span class="co-tag">CO3</span>
+          <h3><a href="modules/module3.md">Depth Estimation, Multi-Camera Views &amp; Segmentation</a></h3>
+          <p>Homography, rectification and DLT, RANSAC, binocular stereopsis and epipolar geometry,
+          auto-calibration, region-growing, graph-cut, mean-shift, MRFs, and object detection.</p>
+          <div class="links">
+            <a class="primary" href="modules/module3.md">Read outline</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="bracket-tr"></span><span class="bracket-bl"></span>
+        <div class="num">04</div>
+        <div>
+          <span class="co-tag">CO4</span>
+          <h3><a href="modules/module4.md">Motion Analysis</a></h3>
+          <p>Optical flow (Lucas-Kanade, Horn-Schunck), the KLT tracker, spatio-temporal analysis,
+          background subtraction and modeling, dynamic stereo, and motion parameter estimation.</p>
+          <div class="links">
+            <a class="primary" href="modules/module4.md">Read outline</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="bracket-tr"></span><span class="bracket-bl"></span>
+        <div class="num">05</div>
+        <div>
+          <span class="co-tag">CO5</span>
+          <h3><a href="modules/module5.md">Shape from X</a></h3>
+          <p>Surface smoothness constraints, shape from texture / color / motion / edges,
+          albedo estimation, photometric stereo, the Phong model and reflectance maps.</p>
+          <div class="links">
+            <a class="primary" href="modules/module5.md">Read outline</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="capstone">
+      <div>
+        <div class="label">Capstone synthesis</div>
+        <h4>One pipeline, five modules</h4>
+        <p>A closing case study — an autonomous warehouse robot — that threads formation, features, depth, motion, and shape into a single working pipeline.</p>
+      </div>
+      <a href="modules/capstone_synthesis.md">Read synthesis →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+    <span>DCSA250020 · Computer Vision · NIELIT Deemed to be University</span>
+    <span><a href="README.md">README</a> · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
