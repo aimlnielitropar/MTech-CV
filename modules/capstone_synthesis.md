@@ -10,4 +10,4 @@ Once all five modules are covered, consider a single wrap-up session connecting 
 
 This reinforces that Modules 1–5 are not independent topics but stages of one coherent vision pipeline — directly setting up students for a course project or the deep-learning-based CV follow-up course, if one exists in the curriculum.
 -e 
-[← Back to index](../index.html)
+[← Back to index](https://aimlnielitropar.github.io/MTech-CV/)
