@@ -20,7 +20,23 @@
     --accent-soft: rgba(110,231,216,0.12);
     --amber: #F2A93B;       /* secondary accent */
     --radius: 3px;
+    --scanline-opacity: 0.018;
   }
+
+  /* ---------- LIGHT MODE ---------- */
+  html[data-theme="light"]{
+    --bg: #F5F4EF;
+    --bg-panel: #FFFFFF;
+    --bg-panel-hover: #FBFAF6;
+    --text: #14161B;
+    --text-dim: #5B6270;
+    --line: #DEDCD3;
+    --accent: #0E9C88;       /* darker teal for contrast on light */
+    --accent-soft: rgba(14,156,136,0.10);
+    --amber: #B5720C;
+    --scanline-opacity: 0.03;
+  }
+
   *{ box-sizing: border-box; }
   html{ scroll-behavior: smooth; }
   body{
@@ -30,6 +46,7 @@
     font-family: 'IBM Plex Sans', sans-serif;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    transition: background 0.25s ease, color 0.25s ease;
   }
   a{ color: inherit; }
   .mono{ font-family:'IBM Plex Mono', monospace; }
@@ -39,11 +56,17 @@
     content:"";
     position: fixed; inset:0;
     background-image: repeating-linear-gradient(
-      to bottom, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px,
+      to bottom, rgba(255,255,255,var(--scanline-opacity)) 0px, rgba(255,255,255,var(--scanline-opacity)) 1px,
       transparent 1px, transparent 3px
     );
     pointer-events:none;
     z-index: 1;
+  }
+  html[data-theme="light"] body::before{
+    background-image: repeating-linear-gradient(
+      to bottom, rgba(0,0,0,var(--scanline-opacity)) 0px, rgba(0,0,0,var(--scanline-opacity)) 1px,
+      transparent 1px, transparent 3px
+    );
   }
 
   .wrap{ max-width: 1040px; margin: 0 auto; padding: 0 28px; }
@@ -64,7 +87,27 @@
     text-transform: uppercase;
   }
   .topbar .brand{ color: var(--accent); }
+  .topbar-right{ display:flex; align-items:center; gap: 18px; }
   .topbar a:hover{ color: var(--text); }
+
+  .theme-toggle{
+    display:flex; align-items:center; gap:8px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 6px;
+    cursor: pointer;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .theme-toggle:hover{ border-color: var(--accent); color: var(--text); }
+  .theme-toggle svg{ display:block; width:13px; height:13px; }
+  .theme-toggle .sun-icon{ display: none; }
+  html[data-theme="light"] .theme-toggle .sun-icon{ display:block; }
+  html[data-theme="light"] .theme-toggle .moon-icon{ display:none; }
 
   .hero{ padding: 64px 0 72px; position: relative; }
   .eyebrow{
@@ -149,6 +192,7 @@
     transition: background 0.25s ease, border-color 0.25s ease;
   }
   .card:hover{ background: var(--bg-panel-hover); border-color: #394050; }
+  html[data-theme="light"] .card:hover{ border-color: #C7C4B8; }
 
   /* viewfinder corner brackets — signature element */
   .card::before, .card::after,
@@ -279,7 +323,14 @@
   <div class="wrap">
     <div class="topbar">
       <span class="brand">CV · DCSA250020</span>
-      <a href="https://github.com/" target="_blank" rel="noopener">Repository ↗</a>
+      <div class="topbar-right">
+        <a href="https://github.com/aimlnielitropar/MTech-CV" target="_blank" rel="noopener">Repository ↗</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
     </div>
 
     <div class="hero">
@@ -333,10 +384,10 @@
           convolution and filtering, enhancement, restoration, and histogram processing.</p>
           <div class="links">
             <a class="primary" href="https://github.com/aimlnielitropar/MTech-CV/blob/main/modules/module1.md">Read outline</a>
-            <a href="notebooks/module1_practical1.ipynb">Practical 1 (Colab)</a>
-            <a href="notebooks/module1_practical2.ipynb">Practical 2 (Colab)</a>
-            <a href="assessments/module1_quiz.md">Quiz</a>
-            <a href="assessments/module1_assignment.md">Mini-assignment</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module1_practical1.ipynb">Practical 1 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module1_practical2.ipynb">Practical 2 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module1_quiz.md">Quiz</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module1_assignment.md">Mini-assignment</a>
           </div>
         </div>
       </article>
@@ -351,6 +402,10 @@
           SIFT / SURF / GLOH descriptors, and Harris / Hessian-Affine corner detection.</p>
           <div class="links">
             <a class="primary" href="https://github.com/aimlnielitropar/MTech-CV/blob/main/modules/module2.md">Read outline</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module2_practical1.ipynb">Practical 1 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module2_practical2.ipynb">Practical 2 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module2_quiz.md">Quiz</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module2_assignment.md">Mini-assignment</a>
           </div>
         </div>
       </article>
@@ -365,6 +420,10 @@
           auto-calibration, region-growing, graph-cut, mean-shift, MRFs, and object detection.</p>
           <div class="links">
             <a class="primary" href="https://github.com/aimlnielitropar/MTech-CV/blob/main/modules/module3.md">Read outline</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module3_practical1.ipynb">Practical 1 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module3_practical2.ipynb">Practical 2 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module3_quiz.md">Quiz</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module3_assignment.md">Mini-assignment</a>
           </div>
         </div>
       </article>
@@ -379,6 +438,10 @@
           background subtraction and modeling, dynamic stereo, and motion parameter estimation.</p>
           <div class="links">
             <a class="primary" href="https://github.com/aimlnielitropar/MTech-CV/blob/main/modules/module4.md">Read outline</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module4_practical1.ipynb">Practical 1 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module4_practical2.ipynb">Practical 2 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module4_quiz.md">Quiz</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module4_assignment.md">Mini-assignment</a>
           </div>
         </div>
       </article>
@@ -393,6 +456,10 @@
           albedo estimation, photometric stereo, the Phong model and reflectance maps.</p>
           <div class="links">
             <a class="primary" href="https://github.com/aimlnielitropar/MTech-CV/blob/main/modules/module5.md">Read outline</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module5_practical1.ipynb">Practical 1 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/notebooks/module5_practical2.ipynb">Practical 2 (Colab)</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module5_quiz.md">Quiz</a>
+            <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/assessments/module5_assignment.md">Mini-assignment</a>
           </div>
         </div>
       </article>
@@ -405,7 +472,7 @@
         <h4>One pipeline, five modules</h4>
         <p>A closing case study — an autonomous warehouse robot — that threads formation, features, depth, motion, and shape into a single working pipeline.</p>
       </div>
-      <a href="modules/capstone_synthesis.md">Read synthesis →</a>
+      <a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/modules/capstone_synthesis.md">Read synthesis →</a>
     </div>
 
   </div>
@@ -414,9 +481,31 @@
 <footer>
   <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
     <span>DCSA250020 · Computer Vision · NIELIT Deemed to be University</span>
-    <span><a href="README.md">README</a> · <a href="#top">Back to top</a></span>
+    <span><a href="https://github.com/aimlnielitropar/MTech-CV/blob/main/README.md">README</a> · <a href="#top">Back to top</a></span>
   </div>
 </footer>
+
+<script>
+  (function(){
+    var root = document.documentElement;
+    var toggleBtn = document.getElementById('themeToggle');
+    var label = document.getElementById('themeLabel');
+
+    function applyTheme(theme){
+      root.setAttribute('data-theme', theme);
+      label.textContent = theme === 'light' ? 'Light' : 'Dark';
+    }
+
+    // Default to system preference; kept in memory only (no storage APIs).
+    var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    applyTheme(prefersLight ? 'light' : 'dark');
+
+    toggleBtn.addEventListener('click', function(){
+      var current = root.getAttribute('data-theme');
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+  })();
+</script>
 
 </body>
 </html>
