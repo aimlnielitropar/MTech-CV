@@ -5,7 +5,7 @@ Credits: 3-0-2-4 (Lecture-Tutorial-Practical-Credits)
 
 Course materials for **Computer Vision**, covering digital image formation, feature extraction, multi-view geometry, motion analysis, and shape-from-X methods. This repository hosts the module-wise teaching outlines, industry-linked practicals, quizzes, and assignments used in this course.
 
-▶ **[Open the course site](https://<your-username>.github.io/<your-repo-name>/)** (once GitHub Pages is enabled — see below), or browse `index.html` directly.
+▶ **[Open the course site](https://aimlnielitropar.github.io/MTech-CV/)** .
 
 ---
 
@@ -35,11 +35,10 @@ Course materials for **Computer Vision**, covering digital image formation, feat
 │   ├── module5.md                      # Shape from X
 │   └── capstone_synthesis.md           # Cross-module wrap-up (warehouse-robot case study)
 ├── notebooks/
-│   ├── module1_practical1.ipynb        # Formation, Transformations, Fourier Transform (Colab)
-│   └── module1_practical2.ipynb        # Convolution, Enhancement, Restoration, Histograms (Colab)
+│   ├── 2 Practicals for each module  
 └── assessments/
-    ├── module1_quiz.md                 # 20 MCQ + 5 Fill-in-blank + 5 T/F + 5 Match-the-following
-    └── module1_assignment.md           # PCB defect-inspection mini-assignment (industry use case)
+    ├── module_quiz.md                 # 20 MCQ + 5 Fill-in-blank + 5 T/F + 5 Match-the-following
+    └── module_assignment.md           # PCB defect-inspection mini-assignment (industry use case)
 ```
 
 ---
@@ -52,17 +51,6 @@ Course materials for **Computer Vision**, covering digital image formation, feat
 3. Module 1 includes two ready-to-run **Google Colab** notebooks — open them directly:
    - Click the notebook in `notebooks/`, then use **"Open in Colab"** (or `File > Open notebook > GitHub` in Colab and paste this repo's URL).
 4. Attempt the quiz and mini-assignment in `assessments/` after completing Module 1.
-
-### For instructors
-- All content is plain Markdown/HTML — fork or clone the repo, edit directly, and push updates each semester.
-- Notebooks are self-contained: each uses `google.colab.files.upload()` so students can test on their own images, with a commented-out sample-image fallback (`wget` from OpenCV's sample data) if no image is uploaded.
-- Additional Colab practicals for Modules 2–5 can be added under `notebooks/` following the same naming convention (`module<N>_practical<M>.ipynb`).
-
-### Enabling GitHub Pages (optional, for a hosted course site)
-1. Push this repository to GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Source**, select the `main` branch and `/ (root)` folder.
-4. Your site will be live at `https://<username>.github.io/<repo-name>/` within a few minutes, with `index.html` as the homepage.
 
 ---
 
